@@ -104,7 +104,8 @@ input, select, textarea {
 }
 .form-hint { color: var(--green); font-weight: 600; min-height: 1.5em; }
 /* Pflicht-Marker und Rueckmeldung bei fehlenden Feldern */
-.req { color: var(--rust); font-weight: 700; }
+/* Stern in Signal-Gelb wie der Senden-Knopf; auf hellem Grund abgedunkelt (5,1:1 Kontrast) */
+.req { color: #7A6000; font-weight: 700; }
 .form-legend { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.2rem; }
 label.invalid > input, label.invalid > select, label.invalid > textarea {
   border-color: var(--rust); background: #FBF3F1;
@@ -282,7 +283,7 @@ footer p { margin: 0; }
   .form-hint { color: #9CC7B0; }
   .steps li::before { color: var(--signal); }
   /* Fehlermeldungen brauchen auf dunklem Grund mehr Helligkeit */
-  .req { color: #E8A798; }
+  .req { color: var(--signal); }
   .field-error { color: #E8A798; }
   .form-error { background: #3A221C; color: #F0B4A6; border-left-color: #C96B58; }
   label.invalid > input, label.invalid > select, label.invalid > textarea {
