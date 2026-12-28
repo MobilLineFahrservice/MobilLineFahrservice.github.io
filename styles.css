@@ -24,6 +24,7 @@
   --signal: #FFC72C;
   --line: #C9CDC2;
   --muted: #55615A;
+  --rust: #9C2B1B;
   --max: 1120px;
 }
 
@@ -102,7 +103,21 @@ input, select, textarea {
   border-radius: 8px; background: #fff; color: var(--ink);
 }
 .form-hint { color: var(--green); font-weight: 600; min-height: 1.5em; }
-.form-error { color: #9C2B1B; font-weight: 600; }
+/* Pflicht-Marker und Rueckmeldung bei fehlenden Feldern */
+.req { color: var(--rust); font-weight: 700; }
+.form-legend { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.2rem; }
+label.invalid > input, label.invalid > select, label.invalid > textarea {
+  border-color: var(--rust); background: #FBF3F1;
+}
+.field-error {
+  color: var(--rust); font-size: 0.85rem; font-weight: 600; line-height: 1.3;
+}
+.form-error {
+  color: var(--rust); font-weight: 600;
+  border-left: 4px solid var(--rust);
+  background: #F7E9E5; border-radius: 0 8px 8px 0;
+  padding: 0.6rem 0.9rem; margin: 1.2rem 0 0;
+}
 .form-summary { font-weight: 600; }
 
 .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
@@ -266,6 +281,13 @@ footer p { margin: 0; }
   a { color: #9CC7B0; }
   .form-hint { color: #9CC7B0; }
   .steps li::before { color: var(--signal); }
+  /* Fehlermeldungen brauchen auf dunklem Grund mehr Helligkeit */
+  .req { color: #E8A798; }
+  .field-error { color: #E8A798; }
+  .form-error { background: #3A221C; color: #F0B4A6; border-left-color: #C96B58; }
+  label.invalid > input, label.invalid > select, label.invalid > textarea {
+    border-color: #C96B58; background: #FBF3F1;
+  }
 
   .subnav a { color: #EDEEE9; }
   .subnav a[aria-current="page"] { color: var(--signal); border-bottom-color: var(--signal); }

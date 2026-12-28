@@ -34,21 +34,48 @@ if (form) {
 
   function field(id) { return document.getElementById(id).value.trim(); }
 
+  // Pflichtfelder mit Label-Text für die Sammelmeldung
+  const required = [
+    ["service", "Fahrtart"], ["date", "Datum"], ["time", "Uhrzeit"],
+    ["from", "Abfahrt"], ["to", "Ziel"], ["name", "Name"], ["phone", "Rückrufnummer"],
+  ];
+
+  function validate() {
+    const missing = [];
+    let first = null;
+    for (const [id, label] of required) {
+      const el = document.getElementById(id);
+      const ok = el.value.trim() !== "";
+      const box = el.closest("label");
+      box.classList.toggle("invalid", !ok);
+      el.setAttribute("aria-invalid", String(!ok));
+      const note = box.querySelector(".field-error");
+      if (note) note.hidden = ok;
+      if (!ok) { missing.push(label); first = first || el; }
+    }
+    return { missing, first };
+  }
+
+  // Fehler verschwinden, sobald das Feld einen Inhalt hat
+  form.addEventListener("input", (event) => {
+    const box = event.target.closest("label.invalid");
+    if (box && event.target.value.trim() !== "") {
+      box.classList.remove("invalid");
+      event.target.setAttribute("aria-invalid", "false");
+      const note = box.querySelector(".field-error");
+      if (note) note.hidden = true;
+    }
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const missing = [];
-    if (!service.value) missing.push("Fahrtart");
-    if (!date.value) missing.push("Datum");
-    if (!document.getElementById("time").value) missing.push("Uhrzeit");
-    if (!field("from")) missing.push("Abfahrt");
-    if (!field("to")) missing.push("Ziel");
-    if (!field("name")) missing.push("Name");
-    if (!field("phone")) missing.push("Rückrufnummer");
+    const { missing, first } = validate();
 
     if (missing.length) {
       errorBox.hidden = false;
       errorBox.textContent = "Bitte noch ausfüllen: " + missing.join(", ") + ".";
       summary.textContent = "";
+      if (first) first.focus();
       return;
     }
     errorBox.hidden = true;

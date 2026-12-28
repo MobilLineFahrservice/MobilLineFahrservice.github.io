@@ -144,10 +144,11 @@
     <p class="section-intro">Füllen Sie das Formular aus — es öffnet Ihr E-Mail-Programm
       mit allen Angaben an <a href="mailto:info@mobil-line-fahrservice.de">info@mobil-line-fahrservice.de</a>.
       Lieber persönlich? Rufen Sie an: <a href="tel:+4917666697054">0176 / 66 69 70 54</a>.</p>
+    <p class="form-legend">Felder mit <span class="req" aria-hidden="true">*</span> sind Pflichtfelder.</p>
 
     <form id="booking-form" novalidate>
       <div class="grid">
-        <label>Fahrtart
+        <label><span>Fahrtart <span class="req" aria-hidden="true">*</span></span>
           <select id="service" required>
             <option value="">Bitte wählen</option>
             <option>Flughafentransfer</option>
@@ -158,17 +159,36 @@
             <option>Kurierdienst</option>
             <option>Andere Fahrt</option>
           </select>
+          <small class="field-error" hidden>Bitte wählen.</small>
         </label>
-        <label>Datum <input type="date" id="date" required></label>
-        <label>Uhrzeit <input type="time" id="time" required></label>
+        <label><span>Datum <span class="req" aria-hidden="true">*</span></span>
+          <input type="date" id="date" required>
+          <small class="field-error" hidden>Bitte ein Datum angeben.</small>
+        </label>
+        <label><span>Uhrzeit <span class="req" aria-hidden="true">*</span></span>
+          <input type="time" id="time" required>
+          <small class="field-error" hidden>Bitte eine Uhrzeit angeben.</small>
+        </label>
         <label>Personen
           <select id="persons"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>Mehr als 4</option></select>
         </label>
-        <label>Abfahrt (Ort / Adresse) <input type="text" id="from" required autocomplete="street-address" placeholder="z. B. Oranienburg, Musterstraße 1"></label>
-        <label>Ziel (Ort / Adresse) <input type="text" id="to" required placeholder="z. B. Flughafen BER, Terminal 1"></label>
+        <label><span>Abfahrt (Ort / Adresse) <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" id="from" required autocomplete="street-address" placeholder="z. B. Oranienburg, Musterstraße 1">
+          <small class="field-error" hidden>Bitte die Abfahrt angeben.</small>
+        </label>
+        <label><span>Ziel (Ort / Adresse) <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" id="to" required placeholder="z. B. Flughafen BER, Terminal 1">
+          <small class="field-error" hidden>Bitte das Ziel angeben.</small>
+        </label>
         <label class="wide" id="flight-field" hidden>Flugnummer (falls bekannt) <input type="text" id="flight" placeholder="z. B. LH 420"></label>
-        <label>Ihr Name <input type="text" id="name" required autocomplete="name"></label>
-        <label>Rückrufnummer <input type="tel" id="phone" required autocomplete="tel" placeholder="z. B. 0176 / …"></label>
+        <label><span>Ihr Name <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" id="name" required autocomplete="name">
+          <small class="field-error" hidden>Bitte Ihren Namen angeben.</small>
+        </label>
+        <label><span>Rückrufnummer <span class="req" aria-hidden="true">*</span></span>
+          <input type="tel" id="phone" required autocomplete="tel" placeholder="z. B. 0176 / …">
+          <small class="field-error" hidden>Bitte eine Rückrufnummer angeben.</small>
+        </label>
         <label class="wide">Anmerkungen <textarea id="notes" rows="3" placeholder="Gepäck, Rollstuhl, Treffen am Terminal …"></textarea></label>
       </div>
       <p class="form-hint" id="service-hint"></p>
