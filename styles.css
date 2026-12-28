@@ -1,0 +1,278 @@
+/* Archivo lokal gehostet (variable font, alle Schnitten) — keine externen Requests */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --paper: #EDEEE9;
+  --ink: #18211F;
+  --deep: #14201C;
+  --green: #1E4D3B;
+  --signal: #FFC72C;
+  --line: #C9CDC2;
+  --muted: #55615A;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+}
+main { display: block; }
+section[id] { scroll-margin-top: 84px; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.3rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { max-width: 68ch; }
+a { color: var(--green); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--signal); outline-offset: 2px;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.wordmark { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.wordmark span { color: var(--green); }
+.topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+.topbar nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.topbar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.phone-pill {
+  margin-left: auto; background: var(--ink); color: var(--paper);
+  padding: 0.55rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.45em;
+}
+.phone-pill:hover { background: var(--green); }
+
+.hero {
+  background: var(--deep); color: var(--paper);
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  max-width: none;
+}
+.hero-text { max-width: 46rem; }
+.hero .lead { font-size: 1.2rem; color: #D8DCD2; }
+.hero-actions { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+/* "oder" in eigener, ruhiger Stimme: Serife gegen Archivo */
+.hero-or {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic; font-weight: 400; font-size: 1.05rem; color: #9AA79D;
+}
+.hero-facts { color: #9AA79D; font-size: 0.95rem; margin-top: 1.2rem; }
+.btn {
+  display: inline-block; padding: 0.8rem 1.3rem; border-radius: 8px;
+  font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  font-family: inherit; font-size: 1rem;
+}
+.btn-signal { background: var(--signal); color: var(--deep); }
+.btn-signal:hover { background: #FFD44D; }
+.btn-ghost { border-color: #5A6B60; color: var(--paper); }
+.btn-ghost:hover { border-color: var(--paper); }
+.booking, .services, .steps, .contact { padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem); max-width: var(--max); margin: 0 auto; }
+.section-intro { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.6rem; }
+
+form .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
+label.wide { grid-column: 1 / -1; }
+input, select, textarea {
+  font: inherit; padding: 0.65rem 0.75rem; border: 1.5px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+.form-hint { color: var(--green); font-weight: 600; min-height: 1.5em; }
+.form-error { color: #9C2B1B; font-weight: 600; }
+.form-summary { font-weight: 600; }
+
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.service {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto;
+  gap: 0.3rem 1.1rem;
+  background: #F6F7F2; border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.5rem;
+}
+.service > div:not(.service-icon) { align-self: start; }
+.service.featured {
+  grid-column: 1 / -1; background: var(--green); border-color: var(--green); color: var(--paper);
+}
+.service-icon {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: var(--paper);
+  display: grid; place-items: center; margin-top: 0.2rem;
+}
+.service-icon svg { width: 22px; height: 22px; fill: currentColor; }
+.service.featured .service-icon { background: var(--signal); color: var(--deep); }
+.service h3 { margin-bottom: 0.4em; }
+.service h3 a { color: inherit; text-decoration: none; }
+.service h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service .detail { color: var(--muted); font-size: 0.95rem; }
+.service.featured .detail { color: #C4D4C7; }
+.service-cta { grid-column: 2; grid-row: 2; align-self: end; margin: 0.8rem 0 0; font-weight: 700; }
+.service-cta a { color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.service.featured .service-cta a { color: var(--signal); }
+.prices { border-collapse: collapse; margin: 1rem 0; min-width: min(420px, 100%); }
+.prices caption { text-align: left; font-weight: 600; color: var(--muted); padding-bottom: 0.4rem; }
+.prices th { text-align: left; font-weight: 600; padding: 0.45rem 1rem 0.45rem 0; }
+.prices td { font-weight: 800; font-size: 1.2rem; padding: 0.45rem 0; white-space: nowrap; }
+
+.steps ol { list-style: none; counter-reset: step; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.steps li { counter-increment: step; border-top: 3px solid var(--signal); padding-top: 1rem; }
+/* Ziffern in derselben Serifen-Stimme wie das "oder" im Hero */
+.steps li::before {
+  content: counter(step); display: block;
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+  font-size: 2.4rem; color: var(--green); margin-bottom: 0.4rem;
+}
+
+/* Kontaktbox (gelb) — ersetzt die alte Bonuskarte */
+.contact-box {
+  background: var(--signal); color: var(--deep);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  max-width: var(--max); margin: 0 auto 2rem; border-radius: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem;
+}
+.contact-box h2 { margin-bottom: 0.4em; }
+address { font-style: normal; line-height: 1.7; }
+.call { width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -0.18em; flex: none; }
+.contact-numbers p { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1.1rem; }
+/* Glyph proportional zur Nummer skalieren, nicht zur Absatz-Schriftgröße.
+   margin-top = 0,228 * Nummerngroesse (halbe Zeilenhoehe) + 0,21 * Glyphhoehe
+   (Luft unter dem Pfad): die sichtbare Unterseite trifft die Textbaseline.
+   Werte aus Messung: Delta -2,1px bei 1280 und -0,5px bei 375 mit 0,125*G. */
+.contact-numbers .call {
+  width: clamp(1.15rem, 2.4vw, 1.6rem); height: clamp(1.15rem, 2.4vw, 1.6rem);
+  margin-top: calc(0.228 * clamp(1.4rem, 3vw, 2rem) + 0.21 * clamp(1.15rem, 2.4vw, 1.6rem));
+}
+/* Platzhalter für Zeilen ohne Glyph, damit alles an der Nummer beginnt */
+.contact-numbers .call-spacer { width: clamp(1.15rem, 2.4vw, 1.6rem); flex: none; }
+.contact-numbers .num { display: flex; flex-direction: column; }
+.contact-numbers a { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--deep); text-decoration: none; }
+.contact-numbers a:hover { text-decoration: underline; text-underline-offset: 5px; }
+/* Lange Adresse etwas kleiner, damit sie einzeilig bleibt */
+.contact-numbers .mail a { font-size: clamp(1.15rem, 2.3vw, 1.6rem); }
+.contact-numbers span { color: #4A4433; font-weight: 600; }
+
+footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  padding: 1.2rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--line); color: var(--muted);
+}
+footer p { margin: 0; }
+
+/* Legal pages */
+.legal { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.legal h1, .legal h2 { overflow-wrap: break-word; }
+.legal h1 { font-size: 2.2rem; }
+.legal h2 { font-size: 1.3rem; margin-top: 1.8rem; }
+.legal li { margin-bottom: 0.6rem; }
+
+@media (max-width: 820px) {
+  .contact-box { grid-template-columns: 1fr; }
+  form .grid { grid-template-columns: 1fr 1fr; }
+  .steps ol { grid-template-columns: 1fr; }
+  .service-grid { grid-template-columns: 1fr; }
+  .phone-pill { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  form .grid { grid-template-columns: 1fr; }
+  .topbar nav { order: 3; width: 100%; }
+  .service { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .service-icon { margin-bottom: 0.6rem; }
+  .service-cta { grid-column: 1; grid-row: auto; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Subseiten: Leistungsdetails */
+.subnav {
+  display: flex; gap: 0.5rem 1.2rem; flex-wrap: wrap;
+  max-width: var(--max); margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2.5rem) 0;
+}
+.subnav a { font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.subnav a:hover { border-bottom-color: var(--signal); }
+.subnav a[aria-current="page"] { border-bottom-color: var(--green); color: var(--ink); }
+
+.service-page { max-width: var(--max); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 2rem; }
+.service-page h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.service-page .lead { font-size: 1.15rem; color: var(--muted); }
+.service-page h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin-top: 2rem; }
+.service-page ul { max-width: 68ch; padding-left: 1.2rem; }
+.service-page li { margin-bottom: 0.5rem; }
+
+.info-box {
+  background: #F6F7F2; border: 1px solid var(--line); border-left: 5px solid var(--signal);
+  border-radius: 10px; padding: 1.2rem 1.4rem; margin: 2rem 0; max-width: 68ch;
+}
+.info-box h2 { margin-top: 0; font-size: 1.2rem; }
+.info-box ul { margin-bottom: 0; }
+.info-box .stand { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+
+.page-contact {
+  border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.page-contact h2 { margin-top: 0; font-size: 1.3rem; }
+.page-contact .btn { margin-top: 0.6rem; }
+
+@media (max-width: 820px) {
+  .page-contact { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Dark-Mode: System-Einstellung "dunkel" → Stil "Signalgelb"
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  body { background: #10201A; color: #EDEEE9; }
+  .topbar { background: #10201A; border-bottom: 1px solid #24382E; }
+  .wordmark, .topbar nav a { color: #EDEEE9; }
+  .wordmark span { color: var(--signal); }
+  .hero { background: #16281F; }
+  .section-intro { color: #A9B8AC; }
+
+  .service { background: #F6F7F2; color: var(--ink); }
+  .service.featured { background: var(--signal); color: #14201C; border-color: var(--signal); }
+  .service.featured .service-icon { background: #14201C; color: var(--signal); }
+  .service.featured .detail { color: #4A4433; }
+  .service.featured .service-cta a { color: #14201C; }
+  input, select, textarea { border-color: #24382E; }
+
+  /* Pill muss sich vom dunkelgrünen Topbar-Hintergrund abheben */
+  .phone-pill { background: #2E463A; color: #EDEEE9; }
+  .phone-pill:hover { background: var(--signal); color: var(--deep); }
+  .contact-box { background: var(--signal); color: var(--deep); }
+  .contact-numbers a { color: var(--deep); }
+  .contact-numbers span { color: #4A4433; }
+  footer { border-top-color: #24382E; color: #A9B8AC; }
+  a { color: #9CC7B0; }
+  .form-hint { color: #9CC7B0; }
+  .steps li::before { color: var(--signal); }
+
+  .subnav a { color: #EDEEE9; }
+  .subnav a[aria-current="page"] { color: var(--signal); border-bottom-color: var(--signal); }
+  .service-page .lead { color: #A9B8AC; }
+  .info-box { background: #16281F; border-color: #24382E; border-left-color: var(--signal); }
+  .info-box .stand { color: #A9B8AC; }
+  .page-contact { border-top-color: #24382E; }
+}
+
+
